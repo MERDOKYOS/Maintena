@@ -8,6 +8,10 @@
       "model": "IssueReport",
       "namespace": "public"
     },
+    "Notification": {
+      "model": "Notification",
+      "namespace": "public"
+    },
     "User": {
       "model": "User",
       "namespace": "public"
@@ -64,10 +68,6 @@
               {
                 "name": "HIGH",
                 "value": "HIGH"
-              },
-              {
-                "name": "URGENT",
-                "value": "URGENT"
               }
             ]
           },
@@ -95,8 +95,53 @@
                 "value": "RESOLVED"
               },
               {
+                "name": "CLOSED",
+                "value": "CLOSED"
+              },
+              {
+                "name": "REOPENED",
+                "value": "REOPENED"
+              },
+              {
                 "name": "REJECTED",
                 "value": "REJECTED"
+              }
+            ]
+          },
+          "NotificationType": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "REPORT_SUBMITTED",
+                "value": "REPORT_SUBMITTED"
+              },
+              {
+                "name": "REPORT_APPROVED",
+                "value": "REPORT_APPROVED"
+              },
+              {
+                "name": "REPORT_REJECTED",
+                "value": "REPORT_REJECTED"
+              },
+              {
+                "name": "REPORT_ASSIGNED",
+                "value": "REPORT_ASSIGNED"
+              },
+              {
+                "name": "TASK_STARTED",
+                "value": "TASK_STARTED"
+              },
+              {
+                "name": "TASK_RESOLVED",
+                "value": "TASK_RESOLVED"
+              },
+              {
+                "name": "REPORT_REOPENED",
+                "value": "REPORT_REOPENED"
+              },
+              {
+                "name": "REPORT_CLOSED",
+                "value": "REPORT_CLOSED"
               }
             ]
           },
@@ -307,6 +352,113 @@
               "table": "IssueReport"
             }
           },
+          "Notification": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              },
+              "isRead": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/bool@1",
+                  "kind": "scalar"
+                }
+              },
+              "message": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "title": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "type": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "NotificationType",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "userId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/uuid@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "user": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "userId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "User",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "isRead": {
+                  "column": "isRead"
+                },
+                "message": {
+                  "column": "message"
+                },
+                "title": {
+                  "column": "title"
+                },
+                "type": {
+                  "column": "type"
+                },
+                "userId": {
+                  "column": "userId"
+                }
+              },
+              "namespaceId": "public",
+              "table": "Notification"
+            }
+          },
           "User": {
             "fields": {
               "createdAt": {
@@ -384,6 +536,21 @@
                   "namespace": "public"
                 }
               },
+              "notifications": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "userId"
+                  ]
+                },
+                "to": {
+                  "model": "Notification",
+                  "namespace": "public"
+                }
+              },
               "submittedReports": {
                 "cardinality": "1:N",
                 "on": {
@@ -445,13 +612,13 @@
                   "prefix": "IssueReport_category_check"
                 },
                 {
-                  "expression": "\"priority\" IN ('LOW', 'MEDIUM', 'HIGH', 'URGENT')",
-                  "name": "IssueReport_priority_check_8918b779",
+                  "expression": "\"priority\" IN ('LOW', 'MEDIUM', 'HIGH')",
+                  "name": "IssueReport_priority_check_759b7c5e",
                   "prefix": "IssueReport_priority_check"
                 },
                 {
-                  "expression": "\"status\" IN ('PENDING', 'APPROVED', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'REJECTED')",
-                  "name": "IssueReport_status_check_4da734ea",
+                  "expression": "\"status\" IN ('PENDING', 'APPROVED', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'CLOSED', 'REOPENED', 'REJECTED')",
+                  "name": "IssueReport_status_check_704cd826",
                   "prefix": "IssueReport_status_check"
                 }
               ],
@@ -622,6 +789,106 @@
               },
               "uniques": []
             },
+            "Notification": {
+              "checks": [
+                {
+                  "expression": "\"type\" IN ('REPORT_SUBMITTED', 'REPORT_APPROVED', 'REPORT_REJECTED', 'REPORT_ASSIGNED', 'TASK_STARTED', 'TASK_RESOLVED', 'REPORT_REOPENED', 'REPORT_CLOSED')",
+                  "name": "Notification_type_check_7e9f8400",
+                  "prefix": "Notification_type_check"
+                }
+              ],
+              "columns": {
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                },
+                "isRead": {
+                  "codecId": "pg/bool@1",
+                  "dataType": "pg/bool",
+                  "default": {
+                    "kind": "literal",
+                    "value": false
+                  },
+                  "nullable": false
+                },
+                "message": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "title": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "type": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "NotificationType",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "userId": {
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "Notification_userId_idx_a489d58a"
+                  },
+                  "source": {
+                    "columns": [
+                      "userId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "Notification"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "User"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "userId"
+                  ],
+                  "name": "Notification_userId_idx_a489d58a",
+                  "prefix": "Notification_userId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
             "User": {
               "checks": [
                 {
@@ -723,8 +990,7 @@
               "values": [
                 "LOW",
                 "MEDIUM",
-                "HIGH",
-                "URGENT"
+                "HIGH"
               ]
             },
             "IssueStatus": {
@@ -735,7 +1001,22 @@
                 "ASSIGNED",
                 "IN_PROGRESS",
                 "RESOLVED",
+                "CLOSED",
+                "REOPENED",
                 "REJECTED"
+              ]
+            },
+            "NotificationType": {
+              "kind": "valueSet",
+              "values": [
+                "REPORT_SUBMITTED",
+                "REPORT_APPROVED",
+                "REPORT_REJECTED",
+                "REPORT_ASSIGNED",
+                "TASK_STARTED",
+                "TASK_RESOLVED",
+                "REPORT_REOPENED",
+                "REPORT_CLOSED"
               ]
             },
             "UserRole": {
@@ -752,10 +1033,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "ad5a4bd29c969ea7eae65b5aeda92147e387592d1f4710f196621836b660a623"
+    "storageHash": "c5f4bbd0453989f713775a6f4cd4230e9d8236356a46711cfa8c20e9c561ff39"
   },
   "execution": {
-    "executionHash": "d19b95ba746224300aa8d4bb6edb2e2783d6ac2c6daccdd36048b9cf73f38c13",
+    "executionHash": "c6000281d33e933de72fde1f401611e1c6eed73a06b350dd1dd6f049ef79a99a",
     "mutations": {
       "defaults": [
         {
@@ -765,6 +1046,17 @@
           },
           "ref": {
             "entry": "IssueReport",
+            "field": "id",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "uuidv4",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "Notification",
             "field": "id",
             "namespace": "public"
           }

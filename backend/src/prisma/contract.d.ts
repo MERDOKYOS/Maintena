@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'ad5a4bd29c969ea7eae65b5aeda92147e387592d1f4710f196621836b660a623'>;
+  StorageHashBase<'c5f4bbd0453989f713775a6f4cd4230e9d8236356a46711cfa8c20e9c561ff39'>;
 export type ExecutionHash =
-  ExecutionHashBase<'d19b95ba746224300aa8d4bb6edb2e2783d6ac2c6daccdd36048b9cf73f38c13'>;
+  ExecutionHashBase<'c6000281d33e933de72fde1f401611e1c6eed73a06b350dd1dd6f049ef79a99a'>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
 
@@ -313,14 +313,50 @@ type FieldTypeOverrides = {
             | 'OTHER';
         };
         readonly priority: {
-          readonly output: 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
-          readonly input: 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
+          readonly output: 'LOW' | 'MEDIUM' | 'HIGH';
+          readonly input: 'LOW' | 'MEDIUM' | 'HIGH';
         };
         readonly status: {
           readonly output:
-            'PENDING' | 'APPROVED' | 'ASSIGNED' | 'IN_PROGRESS' | 'RESOLVED' | 'REJECTED';
+            | 'PENDING'
+            | 'APPROVED'
+            | 'ASSIGNED'
+            | 'IN_PROGRESS'
+            | 'RESOLVED'
+            | 'CLOSED'
+            | 'REOPENED'
+            | 'REJECTED';
           readonly input:
-            'PENDING' | 'APPROVED' | 'ASSIGNED' | 'IN_PROGRESS' | 'RESOLVED' | 'REJECTED';
+            | 'PENDING'
+            | 'APPROVED'
+            | 'ASSIGNED'
+            | 'IN_PROGRESS'
+            | 'RESOLVED'
+            | 'CLOSED'
+            | 'REOPENED'
+            | 'REJECTED';
+        };
+      };
+      readonly Notification: {
+        readonly type: {
+          readonly output:
+            | 'REPORT_SUBMITTED'
+            | 'REPORT_APPROVED'
+            | 'REPORT_REJECTED'
+            | 'REPORT_ASSIGNED'
+            | 'TASK_STARTED'
+            | 'TASK_RESOLVED'
+            | 'REPORT_REOPENED'
+            | 'REPORT_CLOSED';
+          readonly input:
+            | 'REPORT_SUBMITTED'
+            | 'REPORT_APPROVED'
+            | 'REPORT_REJECTED'
+            | 'REPORT_ASSIGNED'
+            | 'TASK_STARTED'
+            | 'TASK_RESOLVED'
+            | 'REPORT_REOPENED'
+            | 'REPORT_CLOSED';
         };
       };
       readonly User: {
@@ -370,14 +406,50 @@ type ColumnTypeOverrides = {
           | 'OTHER';
       };
       readonly priority: {
-        readonly output: 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
-        readonly input: 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
+        readonly output: 'LOW' | 'MEDIUM' | 'HIGH';
+        readonly input: 'LOW' | 'MEDIUM' | 'HIGH';
       };
       readonly status: {
         readonly output:
-          'PENDING' | 'APPROVED' | 'ASSIGNED' | 'IN_PROGRESS' | 'RESOLVED' | 'REJECTED';
+          | 'PENDING'
+          | 'APPROVED'
+          | 'ASSIGNED'
+          | 'IN_PROGRESS'
+          | 'RESOLVED'
+          | 'CLOSED'
+          | 'REOPENED'
+          | 'REJECTED';
         readonly input:
-          'PENDING' | 'APPROVED' | 'ASSIGNED' | 'IN_PROGRESS' | 'RESOLVED' | 'REJECTED';
+          | 'PENDING'
+          | 'APPROVED'
+          | 'ASSIGNED'
+          | 'IN_PROGRESS'
+          | 'RESOLVED'
+          | 'CLOSED'
+          | 'REOPENED'
+          | 'REJECTED';
+      };
+    };
+    readonly Notification: {
+      readonly type: {
+        readonly output:
+          | 'REPORT_SUBMITTED'
+          | 'REPORT_APPROVED'
+          | 'REPORT_REJECTED'
+          | 'REPORT_ASSIGNED'
+          | 'TASK_STARTED'
+          | 'TASK_RESOLVED'
+          | 'REPORT_REOPENED'
+          | 'REPORT_CLOSED';
+        readonly input:
+          | 'REPORT_SUBMITTED'
+          | 'REPORT_APPROVED'
+          | 'REPORT_REJECTED'
+          | 'REPORT_ASSIGNED'
+          | 'TASK_STARTED'
+          | 'TASK_RESOLVED'
+          | 'REPORT_REOPENED'
+          | 'REPORT_CLOSED';
       };
     };
     readonly User: {
@@ -421,6 +493,17 @@ export namespace Models {
     student: public_User;
     readonly [RelationKeys]?: 'assignedTo' | 'student';
   };
+  export type public_Notification = {
+    createdAt: FieldOutputTypes['public']['Notification']['createdAt'];
+    id: FieldOutputTypes['public']['Notification']['id'];
+    isRead: FieldOutputTypes['public']['Notification']['isRead'];
+    message: FieldOutputTypes['public']['Notification']['message'];
+    title: FieldOutputTypes['public']['Notification']['title'];
+    type: FieldOutputTypes['public']['Notification']['type'];
+    userId: FieldOutputTypes['public']['Notification']['userId'];
+    user: public_User;
+    readonly [RelationKeys]?: 'user';
+  };
   export type public_User = {
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
     email: FieldOutputTypes['public']['User']['email'];
@@ -430,14 +513,16 @@ export namespace Models {
     phone: FieldOutputTypes['public']['User']['phone'];
     role: FieldOutputTypes['public']['User']['role'];
     assignedReports: public_IssueReport[];
+    notifications: public_Notification[];
     submittedReports: public_IssueReport[];
-    readonly [RelationKeys]?: 'assignedReports' | 'submittedReports';
+    readonly [RelationKeys]?: 'assignedReports' | 'notifications' | 'submittedReports';
   };
 }
 
 export declare const models: {
   public: {
     IssueReport: Models.public_IssueReport;
+    Notification: Models.public_Notification;
     User: Models.public_User;
   };
 };
@@ -590,6 +675,82 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly Notification: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly isRead: {
+                  readonly dataType: 'pg/bool';
+                  readonly codecId: 'pg/bool@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/bool@1', false>;
+                  };
+                  readonly many: false;
+                };
+                readonly message: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly type: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly userId: {
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'Notification_userId_idx_a489d58a';
+                  readonly prefix: 'Notification_userId_idx';
+                  readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Notification';
+                    readonly columns: readonly ['userId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'User';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly User: {
               columns: {
                 readonly createdAt: {
@@ -665,7 +826,7 @@ type ContractBase = Omit<
             };
             readonly IssuePriority: {
               readonly kind: 'valueSet';
-              readonly values: readonly ['LOW', 'MEDIUM', 'HIGH', 'URGENT'];
+              readonly values: readonly ['LOW', 'MEDIUM', 'HIGH'];
             };
             readonly IssueStatus: {
               readonly kind: 'valueSet';
@@ -675,7 +836,22 @@ type ContractBase = Omit<
                 'ASSIGNED',
                 'IN_PROGRESS',
                 'RESOLVED',
+                'CLOSED',
+                'REOPENED',
                 'REJECTED',
+              ];
+            };
+            readonly NotificationType: {
+              readonly kind: 'valueSet';
+              readonly values: readonly [
+                'REPORT_SUBMITTED',
+                'REPORT_APPROVED',
+                'REPORT_REJECTED',
+                'REPORT_ASSIGNED',
+                'TASK_STARTED',
+                'TASK_RESOLVED',
+                'REPORT_REOPENED',
+                'REPORT_CLOSED',
               ];
             };
             readonly UserRole: {
@@ -696,6 +872,10 @@ type ContractBase = Omit<
     readonly IssueReport: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'IssueReport';
+    };
+    readonly Notification: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'Notification';
     };
     readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
   };
@@ -801,6 +981,66 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly Notification: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+              readonly isRead: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bool@1' };
+              };
+              readonly message: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly type: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
+              };
+            };
+            readonly relations: {
+              readonly user: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['userId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'Notification';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly isRead: { readonly column: 'isRead' };
+                readonly message: { readonly column: 'message' };
+                readonly title: { readonly column: 'title' };
+                readonly type: { readonly column: 'type' };
+                readonly userId: { readonly column: 'userId' };
+              };
+            };
+          };
           readonly User: {
             readonly fields: {
               readonly createdAt: {
@@ -846,6 +1086,17 @@ type ContractBase = Omit<
                 readonly on: {
                   readonly localFields: readonly ['id'];
                   readonly targetFields: readonly ['assignedToId'];
+                };
+              };
+              readonly notifications: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Notification';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['userId'];
                 };
               };
               readonly submittedReports: {
@@ -894,7 +1145,6 @@ type ContractBase = Omit<
               { readonly name: 'LOW'; readonly value: 'LOW' },
               { readonly name: 'MEDIUM'; readonly value: 'MEDIUM' },
               { readonly name: 'HIGH'; readonly value: 'HIGH' },
-              { readonly name: 'URGENT'; readonly value: 'URGENT' },
             ];
           };
           readonly IssueStatus: {
@@ -905,7 +1155,22 @@ type ContractBase = Omit<
               { readonly name: 'ASSIGNED'; readonly value: 'ASSIGNED' },
               { readonly name: 'IN_PROGRESS'; readonly value: 'IN_PROGRESS' },
               { readonly name: 'RESOLVED'; readonly value: 'RESOLVED' },
+              { readonly name: 'CLOSED'; readonly value: 'CLOSED' },
+              { readonly name: 'REOPENED'; readonly value: 'REOPENED' },
               { readonly name: 'REJECTED'; readonly value: 'REJECTED' },
+            ];
+          };
+          readonly NotificationType: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'REPORT_SUBMITTED'; readonly value: 'REPORT_SUBMITTED' },
+              { readonly name: 'REPORT_APPROVED'; readonly value: 'REPORT_APPROVED' },
+              { readonly name: 'REPORT_REJECTED'; readonly value: 'REPORT_REJECTED' },
+              { readonly name: 'REPORT_ASSIGNED'; readonly value: 'REPORT_ASSIGNED' },
+              { readonly name: 'TASK_STARTED'; readonly value: 'TASK_STARTED' },
+              { readonly name: 'TASK_RESOLVED'; readonly value: 'TASK_RESOLVED' },
+              { readonly name: 'REPORT_REOPENED'; readonly value: 'REPORT_REOPENED' },
+              { readonly name: 'REPORT_CLOSED'; readonly value: 'REPORT_CLOSED' },
             ];
           };
           readonly UserRole: {
@@ -931,7 +1196,6 @@ type ContractBase = Omit<
             { readonly name: 'LOW'; readonly value: 'LOW' },
             { readonly name: 'MEDIUM'; readonly value: 'MEDIUM' },
             { readonly name: 'HIGH'; readonly value: 'HIGH' },
-            { readonly name: 'URGENT'; readonly value: 'URGENT' },
           ];
           readonly IssueStatus: readonly [
             { readonly name: 'PENDING'; readonly value: 'PENDING' },
@@ -939,7 +1203,19 @@ type ContractBase = Omit<
             { readonly name: 'ASSIGNED'; readonly value: 'ASSIGNED' },
             { readonly name: 'IN_PROGRESS'; readonly value: 'IN_PROGRESS' },
             { readonly name: 'RESOLVED'; readonly value: 'RESOLVED' },
+            { readonly name: 'CLOSED'; readonly value: 'CLOSED' },
+            { readonly name: 'REOPENED'; readonly value: 'REOPENED' },
             { readonly name: 'REJECTED'; readonly value: 'REJECTED' },
+          ];
+          readonly NotificationType: readonly [
+            { readonly name: 'REPORT_SUBMITTED'; readonly value: 'REPORT_SUBMITTED' },
+            { readonly name: 'REPORT_APPROVED'; readonly value: 'REPORT_APPROVED' },
+            { readonly name: 'REPORT_REJECTED'; readonly value: 'REPORT_REJECTED' },
+            { readonly name: 'REPORT_ASSIGNED'; readonly value: 'REPORT_ASSIGNED' },
+            { readonly name: 'TASK_STARTED'; readonly value: 'TASK_STARTED' },
+            { readonly name: 'TASK_RESOLVED'; readonly value: 'TASK_RESOLVED' },
+            { readonly name: 'REPORT_REOPENED'; readonly value: 'REPORT_REOPENED' },
+            { readonly name: 'REPORT_CLOSED'; readonly value: 'REPORT_CLOSED' },
           ];
           readonly UserRole: readonly [
             { readonly name: 'STUDENT'; readonly value: 'STUDENT' },
@@ -984,6 +1260,14 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'IssueReport';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'Notification';
             readonly field: 'id';
             readonly namespace: 'public';
           };

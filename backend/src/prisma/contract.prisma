@@ -27,6 +27,8 @@ enum IssueStatus {
   ASSIGNED
   IN_PROGRESS
   RESOLVED
+  CLOSED
+  REOPENED
   REJECTED
 }
 
@@ -34,7 +36,6 @@ enum IssuePriority {
   LOW
   MEDIUM
   HIGH
-  URGENT
 }
 
 model User {
@@ -51,6 +52,7 @@ model User {
 
   // Issues assigned to this user
   assignedReports IssueReport[] @relation("AssignedReports")
+  notifications Notification[]
 }
 
 model IssueReport {
@@ -73,4 +75,27 @@ model IssueReport {
 
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now())
+}
+enum NotificationType {
+  REPORT_SUBMITTED
+  REPORT_APPROVED
+  REPORT_REJECTED
+  REPORT_ASSIGNED
+  TASK_STARTED
+  TASK_RESOLVED
+  REPORT_REOPENED
+  REPORT_CLOSED
+}
+
+model Notification {
+  id        Uuid             @id @onCreate(uuid())
+  title     String
+  message   String
+  type      NotificationType
+  isRead    Boolean          @default(false)
+
+  userId    Uuid
+  user      User             @relation(fields: [userId], references: [id])
+
+  createdAt DateTime         @default(now())
 }

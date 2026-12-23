@@ -5,6 +5,11 @@ import {
   getMyReports,
   getReportById,
   getAllReports,
+  reviewReport,
+  assignReport,
+  getMyAssignedTasks,
+  updateTaskStatus,
+  confirmReport,
 } from "../controllers/reportController.js";
 
 import { protect, authorizeRoles } from "../middleware/authMiddleware.js";
@@ -20,7 +25,30 @@ router.get("/", protect, authorizeRoles("ADMIN"), getAllReports);
 // Student views their reports
 router.get("/my-reports", protect, authorizeRoles("STUDENT"), getMyReports);
 
+// Admin approves or rejects a report
+router.patch("/:id/review", protect, authorizeRoles("ADMIN"), reviewReport);
 // Student views one of their reports
 router.get("/:id", protect, authorizeRoles("STUDENT"), getReportById);
 
+// Admin assigns an approved report
+router.patch("/:id/assign", protect, authorizeRoles("ADMIN"), assignReport);
+
+// Maintenance staff views assigned tasks
+router.get(
+  "/my-tasks",
+  protect,
+  authorizeRoles("MAINTENANCE"),
+  getMyAssignedTasks,
+);
+
+// Maintenance staff updates task progress
+router.patch(
+  "/:id/task-status",
+  protect,
+  authorizeRoles("MAINTENANCE"),
+  updateTaskStatus,
+);
+
+// Student confirms or reopens a resolved report
+router.patch("/:id/confirm", protect, authorizeRoles("STUDENT"), confirmReport);
 export default router;

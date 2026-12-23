@@ -1,0 +1,158 @@
+[
+  {
+    "id": "dropCheckConstraint.IssueReport.IssueReport_priority_check_8918b779",
+    "label": "Drop check constraint \"IssueReport_priority_check_8918b779\" on \"IssueReport\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "IssueReport_priority_check_8918b779",
+        "table": "IssueReport"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"IssueReport_priority_check_8918b779\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "IssueReport_priority_check_8918b779",
+          "public",
+          "\"public\".\"IssueReport\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"IssueReport_priority_check_8918b779\" on \"IssueReport\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop check constraint \"IssueReport_priority_check_8918b779\"",
+        "sql": "ALTER TABLE \"public\".\"IssueReport\" DROP CONSTRAINT \"IssueReport_priority_check_8918b779\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"IssueReport_priority_check_8918b779\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "IssueReport_priority_check_8918b779",
+          "public",
+          "\"public\".\"IssueReport\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"IssueReport_priority_check_8918b779\" on \"IssueReport\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "removeStoredValue.IssueReport.priority.URGENT",
+    "label": "Remove value \"URGENT\" from column \"priority\" of \"IssueReport\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "priority",
+        "table": "IssueReport"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"priority\" of \"IssueReport\" takes NULL, or no row holds \"URGENT\" in it",
+        "sql": "SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = $2 AND column_name = $3 AND is_nullable = 'YES') OR NOT EXISTS (SELECT 1 FROM \"public\".\"IssueReport\" WHERE \"priority\" = $1) AS result",
+        "params": [
+          "URGENT",
+          "IssueReport",
+          "priority"
+        ],
+        "meta": {
+          "rowsHoldingValue": {
+            "enumValue": {
+              "namespaceId": "public",
+              "enum": "IssuePriority",
+              "member": "URGENT"
+            },
+            "value": "URGENT",
+            "codecRef": {
+              "codecId": "pg/text@1"
+            },
+            "table": "IssueReport",
+            "column": "priority",
+            "storedValue": "URGENT"
+          }
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "remove value \"URGENT\" from column \"priority\"",
+        "sql": "UPDATE \"public\".\"IssueReport\" SET \"priority\" = NULL WHERE \"priority\" = $1",
+        "params": [
+          "URGENT"
+        ]
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify no row of \"IssueReport\" holds value \"URGENT\" in column \"priority\"",
+        "sql": "SELECT NOT EXISTS (SELECT 1 FROM \"public\".\"IssueReport\" WHERE \"priority\" = $1) AS result",
+        "params": [
+          "URGENT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.IssueReport.IssueReport_priority_check_759b7c5e",
+    "label": "Add check constraint \"IssueReport_priority_check_759b7c5e\" on \"IssueReport\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "IssueReport_priority_check_759b7c5e",
+        "table": "IssueReport"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"IssueReport_priority_check_759b7c5e\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "IssueReport_priority_check_759b7c5e",
+          "public",
+          "\"public\".\"IssueReport\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"IssueReport_priority_check_759b7c5e\" on \"IssueReport\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"IssueReport_priority_check_759b7c5e\"",
+        "sql": "ALTER TABLE \"public\".\"IssueReport\" ADD CONSTRAINT \"IssueReport_priority_check_759b7c5e\" CHECK (\"priority\" IN ('LOW', 'MEDIUM', 'HIGH'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"IssueReport_priority_check_759b7c5e\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "IssueReport_priority_check_759b7c5e",
+          "public",
+          "\"public\".\"IssueReport\"",
+          "c"
+        ]
+      }
+    ]
+  }
+]
