@@ -1,16 +1,28 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
-
-dotenv.config();
+import cookieParser from "cookie-parser";
+import authRoutes from "./src/routes/authRoutes.js";
+import reportRoutes from "./src/routes/reportRoutes.js";
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  }),
+);
+
 app.use(express.json());
+app.use(cookieParser());
+
+// Connect authentication routes
+app.use("/api/auth", authRoutes);
+app.use("/api/reports", reportRoutes);
 
 app.get("/", (req, res) => {
-  res.send("Backend server is running");
+  res.send("CampusFix API is running!");
 });
 
 const PORT = process.env.PORT || 5000;

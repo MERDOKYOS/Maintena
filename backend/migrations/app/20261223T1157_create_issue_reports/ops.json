@@ -1,0 +1,253 @@
+[
+  {
+    "id": "table.IssueReport",
+    "label": "Create table \"IssueReport\"",
+    "summary": "Creates table \"IssueReport\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "IssueReport"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"IssueReport\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"IssueReport\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"IssueReport\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"IssueReport\"",
+        "sql": "CREATE TABLE \"public\".\"IssueReport\" (\n  \"assignedToId\" uuid,\n  \"building\" text NOT NULL,\n  \"category\" text NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"description\" text NOT NULL,\n  \"id\" uuid NOT NULL,\n  \"location\" text NOT NULL,\n  \"priority\" text DEFAULT 'MEDIUM' NOT NULL,\n  \"status\" text DEFAULT 'PENDING' NOT NULL,\n  \"studentId\" uuid NOT NULL,\n  \"title\" text NOT NULL,\n  \"updatedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"IssueReport_category_check_e0fd0162\" CHECK (\"category\" IN ('ELECTRICAL', 'PLUMBING', 'FURNITURE', 'INTERNET', 'CLASSROOM_EQUIPMENT', 'BUILDING_MAINTENANCE', 'OTHER')),\n  CONSTRAINT \"IssueReport_priority_check_8918b779\" CHECK (\"priority\" IN ('LOW', 'MEDIUM', 'HIGH', 'URGENT')),\n  CONSTRAINT \"IssueReport_status_check_4da734ea\" CHECK (\"status\" IN ('PENDING', 'APPROVED', 'ASSIGNED', 'IN_PROGRESS', 'RESOLVED', 'REJECTED'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"IssueReport\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"IssueReport\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"IssueReport\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.IssueReport.IssueReport_assignedToId_idx_45a131c2",
+    "label": "Create index \"IssueReport_assignedToId_idx_45a131c2\" on \"IssueReport\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "IssueReport_assignedToId_idx_45a131c2",
+        "table": "IssueReport"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"IssueReport_assignedToId_idx_45a131c2\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"IssueReport_assignedToId_idx_45a131c2\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"IssueReport_assignedToId_idx_45a131c2\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"IssueReport_assignedToId_idx_45a131c2\"",
+        "sql": "CREATE INDEX \"IssueReport_assignedToId_idx_45a131c2\" ON \"public\".\"IssueReport\" (\"assignedToId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"IssueReport_assignedToId_idx_45a131c2\" exists on \"IssueReport\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"IssueReport_assignedToId_idx_45a131c2\"",
+          "i",
+          "I",
+          "\"public\".\"IssueReport\"",
+          "btree",
+          "[\"assignedToId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.IssueReport.IssueReport_studentId_idx_bf255322",
+    "label": "Create index \"IssueReport_studentId_idx_bf255322\" on \"IssueReport\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "IssueReport_studentId_idx_bf255322",
+        "table": "IssueReport"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"IssueReport_studentId_idx_bf255322\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"IssueReport_studentId_idx_bf255322\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"IssueReport_studentId_idx_bf255322\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"IssueReport_studentId_idx_bf255322\"",
+        "sql": "CREATE INDEX \"IssueReport_studentId_idx_bf255322\" ON \"public\".\"IssueReport\" (\"studentId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"IssueReport_studentId_idx_bf255322\" exists on \"IssueReport\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"IssueReport_studentId_idx_bf255322\"",
+          "i",
+          "I",
+          "\"public\".\"IssueReport\"",
+          "btree",
+          "[\"studentId\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.IssueReport.IssueReport_assignedToId_fkey",
+    "label": "Add foreign key \"IssueReport_assignedToId_fkey\" on \"IssueReport\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "IssueReport_assignedToId_fkey",
+        "table": "IssueReport"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"IssueReport_assignedToId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "IssueReport_assignedToId_fkey",
+          "public",
+          "\"public\".\"IssueReport\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"IssueReport_assignedToId_fkey\" on \"IssueReport\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"IssueReport_assignedToId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"IssueReport\"\nADD CONSTRAINT \"IssueReport_assignedToId_fkey\"\nFOREIGN KEY (\"assignedToId\")\nREFERENCES \"public\".\"User\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"IssueReport_assignedToId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "IssueReport_assignedToId_fkey",
+          "public",
+          "\"public\".\"IssueReport\"",
+          "f",
+          "[\"assignedToId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.IssueReport.IssueReport_studentId_fkey",
+    "label": "Add foreign key \"IssueReport_studentId_fkey\" on \"IssueReport\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "IssueReport_studentId_fkey",
+        "table": "IssueReport"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"IssueReport_studentId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "IssueReport_studentId_fkey",
+          "public",
+          "\"public\".\"IssueReport\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"IssueReport_studentId_fkey\" on \"IssueReport\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"IssueReport_studentId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"IssueReport\"\nADD CONSTRAINT \"IssueReport_studentId_fkey\"\nFOREIGN KEY (\"studentId\")\nREFERENCES \"public\".\"User\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"IssueReport_studentId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "IssueReport_studentId_fkey",
+          "public",
+          "\"public\".\"IssueReport\"",
+          "f",
+          "[\"studentId\"]",
+          "\"public\".\"User\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]
