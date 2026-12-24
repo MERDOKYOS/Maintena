@@ -1,0 +1,107 @@
+import { useEffect, useState } from "react";
+import {
+  getNotifications,
+  markNotificationAsRead,
+} from "../../services/notificationService";
+
+const AdminNotifications = () => {
+  const [notifications, setNotifications] = useState([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const fetchNotifications = async () => {
+    try {
+      setLoading(true);
+      const data = await getNotifications();
+
+      setNotifications(data.notifications || []);
+      setUnreadCount(data.unreadCount || 0);
+    } catch (err) {
+      setError(err.response?.data?.message || "Failed to load notifications.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchNotifications();
+  }, []);
+
+  const handleMarkAsRead = async (id) => {
+    try {
+      await markNotificationAsRead(id);
+
+      setNotifications((previous) =>
+        previous.map((notification) =>
+          notification.id === id
+            ? { ...notification, isRead: true }
+            : notification,
+        ),
+      );
+
+      setUnreadCount((previous) => Math.max(0, previous - 1));
+    } catch (err) {
+      setError(err.response?.data?.message || "Failed to update notification.");
+    }
+  };
+
+  if (loading) {
+    return <div className="dashboard-content">Loading notifications...</div>;
+  }
+
+  return (
+    <div className="dashboard-content">
+      <div className="page-heading">
+        <div>
+          <h1>Notifications</h1>
+          <p>Stay updated on CampusFix activities.</p>
+        </div>
+
+        <div className="user-count">
+          Unread: <strong>{unreadCount}</strong>
+        </div>
+      </div>
+
+      {error && <div className="error-message">{error}</div>}
+
+      {notifications.length === 0 ? (
+        <div className="empty-users">
+          <h3>No notifications yet</h3>
+          <p>New updates will appear here.</p>
+        </div>
+      ) : (
+        <div className="notification-list">
+          {notifications.map((notification) => (
+            <div
+              key={notification.id}
+              className={`notification-card ${
+                notification.isRead ? "read" : "unread"
+              }`}
+            >
+              <div>
+                <h3>{notification.title}</h3>
+                <p>{notification.message}</p>
+
+                <small>
+                  {new Date(notification.createdAt).toLocaleString()}
+                </small>
+              </div>
+
+              {!notification.isRead && (
+                <button
+                  className="user-action-button activate"
+                  onClick={() => handleMarkAsRead(notification.id)}
+                >
+                  Mark as read
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AdminNotifications;

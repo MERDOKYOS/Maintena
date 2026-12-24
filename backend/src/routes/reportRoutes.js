@@ -25,14 +25,6 @@ router.get("/", protect, authorizeRoles("ADMIN"), getAllReports);
 // Student views their reports
 router.get("/my-reports", protect, authorizeRoles("STUDENT"), getMyReports);
 
-// Admin approves or rejects a report
-router.patch("/:id/review", protect, authorizeRoles("ADMIN"), reviewReport);
-// Student views one of their reports
-router.get("/:id", protect, authorizeRoles("STUDENT"), getReportById);
-
-// Admin assigns an approved report
-router.patch("/:id/assign", protect, authorizeRoles("ADMIN"), assignReport);
-
 // Maintenance staff views assigned tasks
 router.get(
   "/my-tasks",
@@ -40,6 +32,12 @@ router.get(
   authorizeRoles("MAINTENANCE"),
   getMyAssignedTasks,
 );
+
+// Admin approves or rejects a report
+router.patch("/:id/review", protect, authorizeRoles("ADMIN"), reviewReport);
+
+// Admin assigns an approved report
+router.patch("/:id/assign", protect, authorizeRoles("ADMIN"), assignReport);
 
 // Maintenance staff updates task progress
 router.patch(
@@ -51,4 +49,8 @@ router.patch(
 
 // Student confirms or reopens a resolved report
 router.patch("/:id/confirm", protect, authorizeRoles("STUDENT"), confirmReport);
+
+// Student views one of their reports
+router.get("/:id", protect, authorizeRoles("STUDENT"), getReportById);
+
 export default router;

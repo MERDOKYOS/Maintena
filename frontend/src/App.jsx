@@ -12,6 +12,13 @@ import MyReports from "./pages/student/MyReports";
 import ReportDetails from "./pages/student/ReportDetails";
 import Notifications from "./pages/student/Notifications";
 import Profile from "./pages/student/Profile";
+import AdminLayout from "./components/layouts/AdminLayout";
+import AdminReports from "./pages/admin/AdminReports";
+import ManageUsers from "./pages/admin/ManageUsers";
+import AdminNotifications from "./pages/admin/AdminNotification";
+import AdminProfile from "./pages/admin/AdminProfile";
+import MaintenanceLayout from "./components/layouts/MaintenanceLayout";
+import MyTasks from "./pages/maintenance/MyTasks";
 
 function App() {
   return (
@@ -35,15 +42,21 @@ function App() {
 
       {/* Admin routes */}
       <Route element={<ProtectedRoute allowedRoles={["ADMIN"]} />}>
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route path="dashboard" element={<AdminDashboard />} />
+          <Route path="reports" element={<AdminReports />} />
+          <Route path="users" element={<ManageUsers />} />
+          <Route path="notifications" element={<AdminNotifications />} />
+          <Route path="profile" element={<AdminProfile />} />
+        </Route>
       </Route>
 
       {/* Maintenance routes */}
       <Route element={<ProtectedRoute allowedRoles={["MAINTENANCE"]} />}>
-        <Route
-          path="/maintenance/dashboard"
-          element={<MaintenanceDashboard />}
-        />
+        <Route path="/maintenance" element={<MaintenanceLayout />}>
+          <Route path="dashboard" element={<MaintenanceDashboard />} />
+          <Route path="tasks" element={<MyTasks />} />
+        </Route>
       </Route>
 
       {/* Default route */}
