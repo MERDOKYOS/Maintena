@@ -21,6 +21,19 @@
     "namespaces": {
       "public": {
         "enum": {
+          "AccountStatus": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "ACTIVE",
+                "value": "ACTIVE"
+              },
+              {
+                "name": "INACTIVE",
+                "value": "INACTIVE"
+              }
+            ]
+          },
           "IssueCategory": {
             "codecId": "pg/text@1",
             "members": [
@@ -461,6 +474,19 @@
           },
           "User": {
             "fields": {
+              "accountStatus": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "AccountStatus",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
               "createdAt": {
                 "nullable": false,
                 "type": {
@@ -569,6 +595,9 @@
             },
             "storage": {
               "fields": {
+                "accountStatus": {
+                  "column": "accountStatus"
+                },
                 "createdAt": {
                   "column": "createdAt"
                 },
@@ -892,12 +921,32 @@
             "User": {
               "checks": [
                 {
+                  "expression": "\"accountStatus\" IN ('ACTIVE', 'INACTIVE')",
+                  "name": "User_accountStatus_check_88660c49",
+                  "prefix": "User_accountStatus_check"
+                },
+                {
                   "expression": "\"role\" IN ('STUDENT', 'ADMIN', 'MAINTENANCE')",
                   "name": "User_role_check_1941daee",
                   "prefix": "User_role_check"
                 }
               ],
               "columns": {
+                "accountStatus": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "ACTIVE"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "AccountStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
                 "createdAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -973,6 +1022,13 @@
             }
           },
           "valueSet": {
+            "AccountStatus": {
+              "kind": "valueSet",
+              "values": [
+                "ACTIVE",
+                "INACTIVE"
+              ]
+            },
             "IssueCategory": {
               "kind": "valueSet",
               "values": [
@@ -1033,7 +1089,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "c5f4bbd0453989f713775a6f4cd4230e9d8236356a46711cfa8c20e9c561ff39"
+    "storageHash": "dd12de89817000f4fe08d3496d23e5f59f1ff49604074c2c9ebd9bcf4d8d4d4c"
   },
   "execution": {
     "executionHash": "c6000281d33e933de72fde1f401611e1c6eed73a06b350dd1dd6f049ef79a99a",

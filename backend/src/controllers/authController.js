@@ -93,6 +93,13 @@ export const login = async (req, res) => {
       email: email.trim().toLowerCase(),
     }).first();
 
+    if (user.accountStatus !== "ACTIVE") {
+      return res.status(403).json({
+        message:
+          "Your account has been deactivated. Contact the administrator.",
+      });
+    }
+
     if (!user) {
       return res.status(401).json({
         message: "Invalid email or password.",

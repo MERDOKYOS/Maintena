@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'c5f4bbd0453989f713775a6f4cd4230e9d8236356a46711cfa8c20e9c561ff39'>;
+  StorageHashBase<'dd12de89817000f4fe08d3496d23e5f59f1ff49604074c2c9ebd9bcf4d8d4d4c'>;
 export type ExecutionHash =
   ExecutionHashBase<'c6000281d33e933de72fde1f401611e1c6eed73a06b350dd1dd6f049ef79a99a'>;
 export type ProfileHash =
@@ -360,6 +360,10 @@ type FieldTypeOverrides = {
         };
       };
       readonly User: {
+        readonly accountStatus: {
+          readonly output: 'ACTIVE' | 'INACTIVE';
+          readonly input: 'ACTIVE' | 'INACTIVE';
+        };
         readonly role: {
           readonly output: 'STUDENT' | 'ADMIN' | 'MAINTENANCE';
           readonly input: 'STUDENT' | 'ADMIN' | 'MAINTENANCE';
@@ -453,6 +457,10 @@ type ColumnTypeOverrides = {
       };
     };
     readonly User: {
+      readonly accountStatus: {
+        readonly output: 'ACTIVE' | 'INACTIVE';
+        readonly input: 'ACTIVE' | 'INACTIVE';
+      };
       readonly role: {
         readonly output: 'STUDENT' | 'ADMIN' | 'MAINTENANCE';
         readonly input: 'STUDENT' | 'ADMIN' | 'MAINTENANCE';
@@ -505,6 +513,7 @@ export namespace Models {
     readonly [RelationKeys]?: 'user';
   };
   export type public_User = {
+    accountStatus: FieldOutputTypes['public']['User']['accountStatus'];
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
     email: FieldOutputTypes['public']['User']['email'];
     fullName: FieldOutputTypes['public']['User']['fullName'];
@@ -753,6 +762,16 @@ type ContractBase = Omit<
             };
             readonly User: {
               columns: {
+                readonly accountStatus: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'ACTIVE'>;
+                  };
+                  readonly many: false;
+                };
                 readonly createdAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
@@ -812,6 +831,10 @@ type ContractBase = Omit<
             };
           };
           readonly valueSet: {
+            readonly AccountStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['ACTIVE', 'INACTIVE'];
+            };
             readonly IssueCategory: {
               readonly kind: 'valueSet';
               readonly values: readonly [
@@ -1043,6 +1066,10 @@ type ContractBase = Omit<
           };
           readonly User: {
             readonly fields: {
+              readonly accountStatus: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly createdAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -1115,6 +1142,7 @@ type ContractBase = Omit<
               readonly table: 'User';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly accountStatus: { readonly column: 'accountStatus' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly email: { readonly column: 'email' };
                 readonly fullName: { readonly column: 'fullName' };
@@ -1127,6 +1155,13 @@ type ContractBase = Omit<
           };
         };
         readonly enum: {
+          readonly AccountStatus: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'ACTIVE'; readonly value: 'ACTIVE' },
+              { readonly name: 'INACTIVE'; readonly value: 'INACTIVE' },
+            ];
+          };
           readonly IssueCategory: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
@@ -1183,6 +1218,10 @@ type ContractBase = Omit<
           };
         };
         readonly enumMemberTypes?: {
+          readonly AccountStatus: readonly [
+            { readonly name: 'ACTIVE'; readonly value: 'ACTIVE' },
+            { readonly name: 'INACTIVE'; readonly value: 'INACTIVE' },
+          ];
           readonly IssueCategory: readonly [
             { readonly name: 'ELECTRICAL'; readonly value: 'ELECTRICAL' },
             { readonly name: 'PLUMBING'; readonly value: 'PLUMBING' },

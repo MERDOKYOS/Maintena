@@ -348,6 +348,21 @@ export const updateTaskStatus = async (req, res) => {
       updatedAt: new Date(),
     });
 
+    // Notify the student about maintenance progress
+    await createNotification({
+      userId: updatedTask.studentId,
+
+      title:
+        status === "IN_PROGRESS" ? "Maintenance Started" : "Issue Resolved",
+
+      message:
+        status === "IN_PROGRESS"
+          ? `Maintenance staff has started working on "${updatedTask.title}".`
+          : `Your reported issue "${updatedTask.title}" has been marked as resolved. Please check it.`,
+
+      type: status === "IN_PROGRESS" ? "TASK_STARTED" : "TASK_RESOLVED",
+    });
+
     return res.status(200).json({
       message: `Task marked as ${status}.`,
       task: updatedTask,
@@ -395,6 +410,22 @@ export const confirmReport = async (req, res) => {
       status: decision,
       updatedAt: new Date(),
     });
+
+    // Notify maintenance staff about the student's decision
+    if (updatedReport.assignedToId) {
+      await createNotification({
+        userId: updatedReport.assignedToId,
+
+        title: decision === "CLOSED" ? "Issue Confirmed" : "Issue Reopened",
+
+        message:
+          decision === "CLOSED"
+            ? `The student confirmed that "${updatedReport.title}" has been fixed.`
+            : `The student reopened "${updatedReport.title}". Further maintenance is required.`,
+
+        type: decision === "CLOSED" ? "REPORT_CLOSED" : "REPORT_REOPENED",
+      });
+    }
 
     return res.status(200).json({
       message:

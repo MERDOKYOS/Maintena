@@ -1,6 +1,6 @@
-import jwt from "jsonwebtoken";
+import { db } from "../prisma/db.ts";
 
-export const protect = (req, res, next) => {
+export const protect = async (req, res, next) => {
   try {
     const token = req.cookies.token;
 
@@ -12,9 +12,24 @@ export const protect = (req, res, next) => {
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
+    // Get the current user from the database
+    const user = await db.orm.public.User.where({ id: decoded.userId }).first();
+
+    if (!user) {
+      return res.status(401).json({
+        message: "User account not found.",
+      });
+    }
+
+    if (user.accountStatus !== "ACTIVE") {
+      return res.status(403).json({
+        message: "Your account has been deactivated.",
+      });
+    }
+
     req.user = {
-      id: decoded.userId,
-      role: decoded.role,
+      id: user.id,
+      role: user.role,
     };
 
     next();
@@ -23,16 +38,4 @@ export const protect = (req, res, next) => {
       message: "Invalid or expired token. Please log in again.",
     });
   }
-};
-// Check whether the logged-in user has an allowed role
-export const authorizeRoles = (...allowedRoles) => {
-  return (req, res, next) => {
-    if (!allowedRoles.includes(req.user.role)) {
-      return res.status(403).json({
-        message: "You do not have permission to perform this action.",
-      });
-    }
-
-    next();
-  };
 };
