@@ -40,6 +40,12 @@ export const createReport = async (req, res) => {
       studentId: req.user.id,
     });
 
+    await createNotification({
+      userId: req.user.id,
+      title: "Report Submitted",
+      message: `Your report "${report.title}" has been submitted successfully.`,
+      type: "REPORT_SUBMITTED",
+    });
     return res.status(201).json({
       message: "Issue reported successfully.",
       report,
@@ -52,13 +58,6 @@ export const createReport = async (req, res) => {
     });
   }
 };
-
-await createNotification({
-  userId: req.user.id,
-  title: "Report Submitted",
-  message: `Your report "${report.title}" has been submitted successfully.`,
-  type: "REPORT_SUBMITTED",
-});
 
 // GET ALL REPORTS SUBMITTED BY THE LOGGED-IN STUDENT
 export const getMyReports = async (req, res) => {
@@ -180,6 +179,19 @@ export const reviewReport = async (req, res) => {
       id,
     }).updateFirst(updateData);
 
+    await createNotification({
+      userId: updatedReport.studentId,
+
+      title: status === "APPROVED" ? "Report Approved" : "Report Rejected",
+
+      message:
+        status === "APPROVED"
+          ? `Your report "${updatedReport.title}" has been approved.`
+          : `Your report "${updatedReport.title}" has been rejected.`,
+
+      type: status === "APPROVED" ? "REPORT_APPROVED" : "REPORT_REJECTED",
+    });
+
     return res.status(200).json({
       message: `Report ${status.toLowerCase()} successfully.`,
       report: updatedReport,
@@ -240,6 +252,22 @@ export const assignReport = async (req, res) => {
       assignedToId: maintenanceStaff.id,
       status: "ASSIGNED",
       updatedAt: new Date(),
+    });
+
+    // Notify the student
+    await createNotification({
+      userId: updatedReport.studentId,
+      title: "Maintenance Assigned",
+      message: `Maintenance staff has been assigned to your report "${updatedReport.title}".`,
+      type: "REPORT_ASSIGNED",
+    });
+
+    // Notify maintenance staff
+    await createNotification({
+      userId: maintenanceStaff.id,
+      title: "New Task Assigned",
+      message: `You have been assigned a new task: "${updatedReport.title}".`,
+      type: "REPORT_ASSIGNED",
     });
 
     return res.status(200).json({
