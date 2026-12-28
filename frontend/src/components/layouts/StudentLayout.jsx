@@ -2,10 +2,12 @@ import "../../styles/dashboard.css";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useState } from "react";
+import { useNotifications } from "../../context/NotificationContext";
 
 const StudentLayout = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const { unreadCount } = useNotifications();
 
   const handleLogout = async () => {
     try {
@@ -24,13 +26,39 @@ const StudentLayout = () => {
     { name: "Profile", path: "/student/profile" },
   ];
 
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   return (
     <div className="dashboard-layout">
-      <aside className="sidebar">
-        <h2 className="sidebar-logo">CampusFix</h2>
-        <NavLink to="/student/profile" className="sidebar-user profile-link">
+      <button
+        type="button"
+        className={`mobile-menu-toggle${sidebarOpen ? " is-open" : ""}`}
+        aria-label={sidebarOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={sidebarOpen}
+        aria-controls="main-sidebar"
+        onClick={() => setSidebarOpen((open) => !open)}
+      >
+        <span className="mobile-menu-icon" aria-hidden="true" />
+      </button>
+      {sidebarOpen && (
+        <button
+          type="button"
+          className="sidebar-backdrop"
+          aria-label="Close navigation menu"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+      <aside
+        id="main-sidebar"
+        className={`sidebar${sidebarOpen ? " sidebar-open" : ""}`}
+      >
+        <h2 className="sidebar-logo">Maintena</h2>
+        <NavLink
+          to="/student/profile"
+          className="sidebar-user profile-link"
+          onClick={() => setSidebarOpen(false)}
+        >
           <div className="user-avatar">
             {user?.fullName?.charAt(0).toUpperCase()}
           </div>
@@ -46,18 +74,26 @@ const StudentLayout = () => {
               key={item.path}
               to={item.path}
               end={item.path === "/student/dashboard"}
+              onClick={() => setSidebarOpen(false)}
               className={({ isActive }) =>
                 isActive ? "nav-link active" : "nav-link"
               }
             >
-              {item.name}
+              <span>{item.name}</span>
+
+              {item.name === "Notifications" && unreadCount > 0 && (
+                <span className="notification-badge">{unreadCount}</span>
+              )}
             </NavLink>
           ))}
         </nav>
 
         <button
           className="logout-button"
-          onClick={() => setShowLogoutModal(true)}
+          onClick={() => {
+            setSidebarOpen(false);
+            setShowLogoutModal(true);
+          }}
         >
           Logout
         </button>
@@ -79,7 +115,7 @@ const StudentLayout = () => {
         <div className="logout-modal-overlay">
           <div className="logout-modal">
             <h2>Confirm Logout</h2>
-            <p>Are you sure you want to log out of CampusFix?</p>
+            <p>Are you sure you want to log out of Maintena?</p>
 
             <div className="logout-modal-actions">
               <button

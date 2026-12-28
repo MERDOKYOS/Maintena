@@ -6,9 +6,19 @@ import {
   updateAccountStatus,
 } from "../controllers/userController.js";
 
+import {
+  getMyProfile,
+  updateMyProfile,
+} from "../controllers/profileController.js";
+
 import { protect, authorizeRoles } from "../middleware/authMiddleware.js";
 
+import { changePassword } from "../controllers/passwordController.js";
+
 const router = express.Router();
+
+router.get("/profile", protect, getMyProfile);
+router.patch("/profile", protect, updateMyProfile);
 
 // Get all users
 router.get("/", protect, authorizeRoles("ADMIN"), getAllUsers);
@@ -22,5 +32,6 @@ router.patch(
   authorizeRoles("ADMIN"),
   updateAccountStatus,
 );
+router.patch("/change-password", protect, changePassword);
 
 export default router;

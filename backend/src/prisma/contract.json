@@ -532,6 +532,13 @@
                   "kind": "scalar"
                 }
               },
+              "profilePhoto": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "role": {
                 "nullable": false,
                 "type": {
@@ -615,6 +622,9 @@
                 },
                 "phone": {
                   "column": "phone"
+                },
+                "profilePhoto": {
+                  "column": "profilePhoto"
                 },
                 "role": {
                   "column": "role"
@@ -984,6 +994,11 @@
                   "dataType": "pg/text",
                   "nullable": true
                 },
+                "profilePhoto": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "role": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1089,7 +1104,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "dd12de89817000f4fe08d3496d23e5f59f1ff49604074c2c9ebd9bcf4d8d4d4c"
+    "storageHash": "0bcd798725e8459eeb9a87c9f34f2a25464650045aab6545bf1001758f2383d6"
   },
   "execution": {
     "executionHash": "c6000281d33e933de72fde1f401611e1c6eed73a06b350dd1dd6f049ef79a99a",

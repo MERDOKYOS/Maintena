@@ -90,7 +90,7 @@ const ManageUsers = () => {
       <div className="page-heading">
         <div>
           <h1>Manage Users</h1>
-          <p>View and manage CampusFix user accounts.</p>
+          <p>View and manage Maintena user accounts.</p>
         </div>
 
         <div className="user-count">

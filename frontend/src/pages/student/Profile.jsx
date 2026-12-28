@@ -8,7 +8,7 @@ const Profile = () => {
       <div className="page-heading">
         <div>
           <h1>My Profile</h1>
-          <p>View your CampusFix account information.</p>
+          <p>View your Maintena account information.</p>
         </div>
       </div>
 

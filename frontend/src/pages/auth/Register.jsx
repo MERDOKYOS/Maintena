@@ -49,7 +49,7 @@ const Register = () => {
   return (
     <div className="auth-container">
       <form className="auth-form" onSubmit={handleSubmit}>
-        <h1>CampusFix</h1>
+        <h1>Maintena</h1>
         <h2>Create Account</h2>
         <p>Register as a student</p>
 

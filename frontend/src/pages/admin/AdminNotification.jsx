@@ -1,22 +1,20 @@
 import { useEffect, useState } from "react";
-import {
-  getNotifications,
-  markNotificationAsRead,
-} from "../../services/notificationService";
+import { getNotifications } from "../../services/notificationService";
+import { useNotifications } from "../../context/NotificationContext";
 
 const AdminNotifications = () => {
+  const { unreadCount, markAsRead, refreshUnreadCount } = useNotifications();
+
   const [notifications, setNotifications] = useState([]);
-  const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const fetchNotifications = async () => {
     try {
-      setLoading(true);
       const data = await getNotifications();
 
       setNotifications(data.notifications || []);
-      setUnreadCount(data.unreadCount || 0);
+      await refreshUnreadCount();
     } catch (err) {
       setError(err.response?.data?.message || "Failed to load notifications.");
     } finally {
@@ -30,7 +28,9 @@ const AdminNotifications = () => {
 
   const handleMarkAsRead = async (id) => {
     try {
-      await markNotificationAsRead(id);
+      setError("");
+
+      await markAsRead(id);
 
       setNotifications((previous) =>
         previous.map((notification) =>
@@ -39,10 +39,10 @@ const AdminNotifications = () => {
             : notification,
         ),
       );
-
-      setUnreadCount((previous) => Math.max(0, previous - 1));
     } catch (err) {
       setError(err.response?.data?.message || "Failed to update notification.");
+
+      await refreshUnreadCount();
     }
   };
 
@@ -55,7 +55,7 @@ const AdminNotifications = () => {
       <div className="page-heading">
         <div>
           <h1>Notifications</h1>
-          <p>Stay updated on CampusFix activities.</p>
+          <p>Stay updated on Maintena activities.</p>
         </div>
 
         <div className="user-count">

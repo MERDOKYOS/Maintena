@@ -51,7 +51,7 @@ const Login = () => {
   return (
     <div className="auth-container">
       <form className="auth-form" onSubmit={handleSubmit}>
-        <h1>CampusFix</h1>
+        <h1>Maintena</h1>
         <h2>Welcome Back</h2>
         <p>Log in to your account</p>
 

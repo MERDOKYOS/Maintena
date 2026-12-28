@@ -1,10 +1,13 @@
 import { createContext, useContext, useEffect, useState } from "react";
+
 import { loginUser, logoutUser, getCurrentUser } from "../services/authService";
 
-// 1. Create the authentication context
+import { updateMyProfile } from "../services/profileService";
+
+// 1. Create authentication context
 const AuthContext = createContext(null);
 
-// 2. Create the provider
+// 2. Create authentication provider
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -28,7 +31,9 @@ export const AuthProvider = ({ children }) => {
   // 4. Login function
   const login = async (credentials) => {
     const data = await loginUser(credentials);
+
     setUser(data.user);
+
     return data;
   };
 
@@ -38,6 +43,16 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  // 6. Update profile function
+  const updateUserProfile = async (profileData) => {
+    const data = await updateMyProfile(profileData);
+
+    setUser(data.user);
+
+    return data;
+  };
+
+  // 7. Provide authentication data and functions
   return (
     <AuthContext.Provider
       value={{
@@ -46,6 +61,7 @@ export const AuthProvider = ({ children }) => {
         login,
         logout,
         setUser,
+        updateUserProfile,
       }}
     >
       {children}
@@ -53,7 +69,7 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-// 6. Custom hook
+// 8. Custom authentication hook
 export const useAuth = () => {
   return useContext(AuthContext);
 };
