@@ -1,16 +1,68 @@
-# React + Vite
+# Maintena
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Maintena is a university facility issue reporting and maintenance management system that helps students report campus problems and enables administrators and maintenance staff to manage and resolve them efficiently.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Student:** Submit reports, track progress, receive notifications, and manage profile.
+- **Admin:** Manage users, review reports, set priorities, and assign maintenance tasks.
+- **Maintenance:** View assigned tasks, update progress, and mark issues as resolved.
+- **Authentication:** Secure login and role-based access control.
+- **Notifications:** Keep users updated about report activities.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React, Vite, JavaScript, CSS
+- **Backend:** Node.js, Express.js
+- **Database:** PostgreSQL, Prisma ORM 8
+- **Other:** Axios, React Router, JWT, bcryptjs
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Clone the repository
+
+```bash
+git clone https://github.com/MERDOKYOS/Maintena.git
+cd Maintena
+```
+
+### Backend Setup
+
+```bash
+cd backend
+npm install
+```
+
+Configure your `.env` file before starting the backend server.
+
+### Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## 👥 User Roles
+
+| Role        | Responsibility           |
+| ----------- | ------------------------ |
+| Student     | Report and track issues  |
+| Admin       | Manage reports and users |
+| Maintenance | Resolve assigned issues  |
+
+## Project
+
+Developed as a Software Engineering project, initially targeting Bahir Dar University.
+
+## Developer
+
+**Merdokyos Semeneh**
+
+[GitHub Profile](https://github.com/MERDOKYOS)
+
+---
+
+⭐ If you like this project, give it a star!

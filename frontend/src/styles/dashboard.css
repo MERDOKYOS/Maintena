@@ -1417,6 +1417,21 @@ img {
   min-width: 0;
 }
 
+.sidebar-user,
+.sidebar-user:link,
+.sidebar-user:visited,
+.sidebar-user:hover,
+.sidebar-user:active {
+  color: #fff;
+  text-decoration: none;
+}
+
+.sidebar-user h4,
+.sidebar-user .user-avatar {
+  color: #fff;
+  text-decoration: none;
+}
+
 .profile-link,
 .nav-link,
 .primary-button,
@@ -1602,29 +1617,30 @@ img {
 }
 
 @media (max-width: 768px) {
-  .profile-photo-section {
+  .profile-edit-form .profile-photo-section {
+    flex-direction: row;
     align-items: center;
-    flex-direction: column;
-    gap: 18px;
+    gap: 14px;
   }
 
   .profile-edit-form .profile-photo-section .profile-identity {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    width: 100%;
-    text-align: center;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-items: unset;
+    gap: 12px;
+    width: auto;
+    text-align: left;
   }
 
   .profile-edit-form .profile-photo-section .profile-identity-info {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
+    min-width: 0;
   }
 
   .profile-edit-form .profile-photo-control {
-    width: 100%;
+    width: auto;
     flex-basis: auto;
   }
 }
