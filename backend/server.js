@@ -11,9 +11,21 @@ import userRoutes from "./src/routes/userRoutes.js";
 
 const app = express();
 
+// CORS configuration for local development and production
+const allowedOrigins = ["http://localhost:5173", process.env.CLIENT_URL].filter(
+  Boolean,
+);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: (origin, callback) => {
+      // Allow requests without an origin (e.g. Postman/Thunder Client)
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
   }),
 );
@@ -21,18 +33,21 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
+// API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/reports", reportRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/users", userRoutes);
 
+// Health check
 app.get("/", (req, res) => {
-  res.send("CampusFix API is running!");
+  res.status(200).send("Maintena API is running!");
 });
 
+// Server
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`Maintena server running on port ${PORT}`);
 });
