@@ -7,7 +7,7 @@ const JWT_SECRET = process.env.JWT_SECRET;
 const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "lax",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   path: "/",
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
@@ -72,6 +72,7 @@ export const register = async (req, res) => {
     });
   } catch (error) {
     console.error("Registration error:", error);
+
     return res.status(500).json({
       message: "Registration failed.",
     });
@@ -93,16 +94,16 @@ export const login = async (req, res) => {
       email: email.trim().toLowerCase(),
     }).first();
 
+    if (!user) {
+      return res.status(401).json({
+        message: "Invalid email or password.",
+      });
+    }
+
     if (user.accountStatus !== "ACTIVE") {
       return res.status(403).json({
         message:
           "Your account has been deactivated. Contact the administrator.",
-      });
-    }
-
-    if (!user) {
-      return res.status(401).json({
-        message: "Invalid email or password.",
       });
     }
 
@@ -129,6 +130,7 @@ export const login = async (req, res) => {
     });
   } catch (error) {
     console.error("Login error:", error);
+
     return res.status(500).json({
       message: "Login failed.",
     });
@@ -140,7 +142,7 @@ export const logout = (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     path: "/",
   });
 
@@ -149,9 +151,12 @@ export const logout = (req, res) => {
   });
 };
 
+// GET CURRENT USER
 export const getMe = async (req, res) => {
   try {
-    const user = await db.orm.public.User.where({ id: req.user.id }).first();
+    const user = await db.orm.public.User.where({
+      id: req.user.id,
+    }).first();
 
     if (!user) {
       return res.status(404).json({
