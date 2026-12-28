@@ -231,19 +231,19 @@
 }
 
 .report-card {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  background: var(--surface);
+  border: 0;
+  border-radius: 14px;
   padding: 22px;
   display: flex;
   justify-content: space-between;
   gap: 20px;
   min-width: 0;
-  box-shadow: 0 2px 6px rgba(23, 43, 77, 0.035);
+  box-shadow: none;
 }
 
 .report-card h3 {
-  color: #172b4d;
+  color: var(--brand);
   margin-top: 0;
 }
 
@@ -266,7 +266,7 @@
 }
 
 .report-meta a {
-  color: #2563eb;
+  color: var(--brand);
   text-decoration: none;
 }
 
@@ -462,8 +462,8 @@
 }
 
 .notification-card.unread {
-  border-left: 4px solid #2563eb;
-  background: #f8faff;
+  border-left: 4px solid var(--accent-strong);
+  background: #fff4e3;
 }
 
 .notification-card.read {
@@ -682,12 +682,12 @@
 }
 
 .admin-report-card {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  background: var(--surface);
+  border: 0;
+  border-radius: 14px;
   padding: 24px;
   min-width: 0;
-  box-shadow: 0 2px 6px rgba(23, 43, 77, 0.035);
+  box-shadow: none;
 }
 
 .admin-report-top {
@@ -697,7 +697,7 @@
 }
 
 .admin-report-top h3 {
-  color: #172b4d;
+  color: var(--brand);
   margin-top: 0;
 }
 
@@ -1027,8 +1027,29 @@ img {
 .mark-read-button,
 .user-action-button,
 .logout-button {
+  width: fit-content;
+  max-width: 100%;
   font-weight: 600;
   transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand);
+}
+
+.report-form button,
+.mark-read-button {
+  background: var(--brand);
+}
+
+.primary-button:hover,
+.report-form button:hover:not(:disabled),
+.mark-read-button:hover,
+.user-action-button:hover:not(:disabled) {
+  background-color: var(--accent-strong);
 }
 
 .primary-button:hover,
@@ -1082,6 +1103,109 @@ img {
 .logout-modal {
   max-height: calc(100vh - 32px);
   overflow-y: auto;
+}
+
+.dashboard-layout {
+  background: var(--page-background);
+  color: var(--text);
+}
+
+.dashboard-header {
+  background: var(--surface);
+  border-bottom-color: rgba(202, 40, 81, 0.14);
+}
+
+.dashboard-content {
+  background: var(--page-background);
+}
+
+.sidebar {
+  background: var(--brand);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.logout-button {
+  background: #a91f43;
+}
+
+.status-badge.pending,
+.priority-badge {
+  background: var(--accent);
+  color: #512b28;
+}
+
+.report-card,
+.admin-report-card {
+  background: var(--surface);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.stat-card,
+.details-card,
+.profile-card,
+.notification-card,
+.report-form,
+.users-table-container {
+  background: var(--surface);
+}
+
+.stat-card,
+.profile-card,
+.notification-card {
+  border-color: rgba(202, 40, 81, 0.14);
+  box-shadow: none;
+}
+
+.stat-card {
+  border-left: 3px solid var(--accent);
+}
+
+.notification-card.unread {
+  border-left-color: var(--accent);
+}
+
+.stat-card h3,
+.dashboard-header p,
+.page-heading p,
+.overview-heading p {
+  color: #76525a;
+}
+
+.stat-card p,
+.stat-card strong,
+.overview-heading h1,
+.page-heading h1,
+.details-card h2 {
+  color: var(--brand);
+}
+
+.report-form button,
+.mark-read-button,
+.admin-action-buttons .approve-button,
+.primary-button {
+  background-color: var(--brand);
+}
+
+.report-form button:hover:not(:disabled),
+.mark-read-button:hover,
+.admin-action-buttons .approve-button:hover:not(:disabled),
+.primary-button:hover {
+  background-color: var(--accent-strong);
+}
+
+.profile-photo-input::file-selector-button {
+  background: var(--brand);
+}
+
+.profile-photo-input::file-selector-button:hover {
+  background: var(--accent-strong);
 }
 
 /* Tablet */
@@ -1335,7 +1459,7 @@ img {
   }
 
   .admin-action-buttons button {
-    width: 100%;
+    width: fit-content;
   }
 
   .notification-card {

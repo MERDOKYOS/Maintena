@@ -1,8 +1,14 @@
 :root {
+  --page-background: #ffe3b3;
+  --surface: #fffaf2;
+  --accent: #ffb173;
+  --accent-strong: #ff6766;
+  --brand: #ca2851;
+  --text: #4a2933;
   font-family:
     Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #334155;
-  background: #f3f6fb;
+  color: var(--text);
+  background: var(--page-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -21,14 +27,14 @@
 html {
   min-width: 320px;
   min-height: 100%;
-  background: #f3f6fb;
+  background: var(--page-background);
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: #f3f6fb;
+  background: var(--page-background);
 }
 
 #root {
@@ -45,7 +51,7 @@ h4,
 h5,
 h6 {
   margin-top: 0;
-  color: #172b4d;
+  color: var(--brand);
   font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-weight: 650;
   line-height: 1.25;

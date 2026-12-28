@@ -46,6 +46,27 @@ export const createReport = async (req, res) => {
       message: `Your report "${report.title}" has been submitted successfully.`,
       type: "REPORT_SUBMITTED",
     });
+
+    try {
+      const administrators = await db.orm.public.User.where({
+        role: "ADMIN",
+        accountStatus: "ACTIVE",
+      }).all();
+
+      await Promise.all(
+        administrators.map((administrator) =>
+          createNotification({
+            userId: administrator.id,
+            title: "New Report Submitted",
+            message: `A new report "${report.title}" was submitted and is awaiting review.`,
+            type: "REPORT_SUBMITTED",
+          }),
+        ),
+      );
+    } catch (notificationError) {
+      console.error("Notify administrators of new report error:", notificationError);
+    }
+
     return res.status(201).json({
       message: "Issue reported successfully.",
       report,
