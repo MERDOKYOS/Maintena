@@ -12,15 +12,22 @@ import userRoutes from "./src/routes/userRoutes.js";
 const app = express();
 
 // CORS configuration for local development and production
-const allowedOrigins = ["http://localhost:5173", process.env.CLIENT_URL].filter(
-  Boolean,
-);
+const configuredClientOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((url) => url.trim())
+  .filter(Boolean)
+  .map((url) => new URL(url).origin);
+const allowedOrigins = new Set([
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  ...configuredClientOrigins,
+]);
 
 app.use(
   cors({
     origin: (origin, callback) => {
       // Allow requests without an origin (e.g. Postman/Thunder Client)
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.has(origin)) {
         return callback(null, true);
       }
 

@@ -1112,7 +1112,7 @@ img {
 
 .dashboard-header {
   background: var(--surface);
-  border-bottom-color: rgba(202, 40, 81, 0.14);
+  border-bottom-color: rgba(18, 140, 127, 0.14);
 }
 
 .dashboard-content {
@@ -1125,18 +1125,18 @@ img {
 
 .nav-link:hover,
 .nav-link.active {
-  background: var(--accent-strong);
-  color: #fff;
+  background: var(--accent);
+  color: #17453f;
 }
 
 .logout-button {
-  background: #a91f43;
+  background: var(--accent-strong);
 }
 
 .status-badge.pending,
 .priority-badge {
   background: var(--accent);
-  color: #512b28;
+  color: #17453f;
 }
 
 .report-card,
@@ -1159,23 +1159,24 @@ img {
 .stat-card,
 .profile-card,
 .notification-card {
-  border-color: rgba(202, 40, 81, 0.14);
+  border-color: transparent;
   box-shadow: none;
 }
 
 .stat-card {
-  border-left: 3px solid var(--accent);
+  border: 0;
 }
 
 .notification-card.unread {
-  border-left-color: var(--accent);
+  border: 0;
+  background: #f1f8f5;
 }
 
 .stat-card h3,
 .dashboard-header p,
 .page-heading p,
 .overview-heading p {
-  color: #76525a;
+  color: #566762;
 }
 
 .stat-card p,
@@ -1197,7 +1198,7 @@ img {
 .mark-read-button:hover,
 .admin-action-buttons .approve-button:hover:not(:disabled),
 .primary-button:hover {
-  background-color: var(--accent-strong);
+  background-color: #0e756b;
 }
 
 .profile-photo-input::file-selector-button {
@@ -1205,7 +1206,52 @@ img {
 }
 
 .profile-photo-input::file-selector-button:hover {
-  background: var(--accent-strong);
+  background: #0e756b;
+}
+
+.stat-card,
+.report-card,
+.admin-report-card,
+.notification-card,
+.details-card,
+.profile-card,
+.report-form,
+.empty-state,
+.empty-users,
+.user-count,
+.users-table-container {
+  border: 0;
+  box-shadow: none;
+}
+
+.stat-card,
+.report-card,
+.admin-report-card,
+.notification-card,
+.details-card,
+.profile-card,
+.report-form,
+.empty-state,
+.empty-users,
+.user-count,
+.users-table-container {
+  background: var(--surface);
+}
+
+.admin-action-buttons .approve-button,
+.report-form button,
+.mark-read-button,
+.primary-button,
+.profile-photo-input::file-selector-button {
+  background-color: var(--accent-strong);
+}
+
+.approve-button:hover:not(:disabled),
+.report-form button:hover:not(:disabled),
+.mark-read-button:hover,
+.primary-button:hover,
+.profile-photo-input::file-selector-button:hover {
+  background-color: #0e756b;
 }
 
 /* Tablet */

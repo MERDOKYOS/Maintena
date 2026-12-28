@@ -1,10 +1,10 @@
 :root {
-  --page-background: #ffe3b3;
-  --surface: #fffaf2;
-  --accent: #ffb173;
-  --accent-strong: #ff6766;
-  --brand: #ca2851;
-  --text: #4a2933;
+  --page-background: #ece5dd;
+  --surface: #fffdfa;
+  --accent: #26d367;
+  --accent-strong: #128c7f;
+  --brand: #128c7f;
+  --text: #293b38;
   font-family:
     Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--text);
