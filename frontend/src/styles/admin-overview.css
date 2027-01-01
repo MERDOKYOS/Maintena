@@ -1,12 +1,12 @@
 .admin-overview {
-  --overview-navy: #2f4156;
-  --overview-teal: #567c8d;
-  --overview-blue: #c8d9e6;
-  --overview-beige: #f5efeb;
-  --overview-ink: #29384a;
-  --overview-muted: #778493;
-  --overview-line: rgba(47, 65, 86, 0.1);
-  --overview-surface: #fff;
+  --overview-navy: var(--admin-navy, #2f4156);
+  --overview-teal: var(--admin-teal, #567c8d);
+  --overview-blue: var(--admin-light-blue, #c8d9e6);
+  --overview-beige: var(--admin-beige, #f5efeb);
+  --overview-ink: var(--admin-ink, #29384a);
+  --overview-muted: var(--admin-muted, #778493);
+  --overview-line: var(--admin-line, rgba(47, 65, 86, 0.1));
+  --overview-surface: var(--admin-white, #fff);
   width: 100%;
   min-width: 0;
   padding: 0;

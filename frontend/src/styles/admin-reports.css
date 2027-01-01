@@ -1,12 +1,12 @@
 .manage-reports {
-  --reports-navy: #2f4156;
-  --reports-teal: #567c8d;
-  --reports-blue: #c8d9e6;
-  --reports-beige: #f5efeb;
-  --reports-ink: #29384a;
-  --reports-muted: #778493;
-  --reports-line: rgba(47, 65, 86, 0.1);
-  --reports-surface: #fff;
+  --reports-navy: var(--admin-navy, #2f4156);
+  --reports-teal: var(--admin-teal, #567c8d);
+  --reports-blue: var(--admin-light-blue, #c8d9e6);
+  --reports-beige: var(--admin-beige, #f5efeb);
+  --reports-ink: var(--admin-ink, #29384a);
+  --reports-muted: var(--admin-muted, #778493);
+  --reports-line: var(--admin-line, rgba(47, 65, 86, 0.1));
+  --reports-surface: var(--admin-white, #fff);
   width: 100%;
   min-width: 0;
   color: var(--reports-ink);

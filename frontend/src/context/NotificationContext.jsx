@@ -1,4 +1,10 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
 import { useAuth } from "./AuthContext";
 
@@ -13,6 +19,9 @@ export const NotificationProvider = ({ children }) => {
   const { user, loading } = useAuth();
 
   const [unreadCount, setUnreadCount] = useState(0);
+  const syncUnreadCount = useCallback((count) => {
+    setUnreadCount(Math.max(0, Number(count) || 0));
+  }, []);
 
   // Fetch unread notification count
   const refreshUnreadCount = async () => {
@@ -48,6 +57,7 @@ export const NotificationProvider = ({ children }) => {
       value={{
         unreadCount,
         refreshUnreadCount,
+        syncUnreadCount,
         markAsRead,
       }}
     >
