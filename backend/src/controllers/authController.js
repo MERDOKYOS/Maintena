@@ -3,20 +3,38 @@ import jwt from "jsonwebtoken";
 import { db } from "../prisma/db.ts";
 
 const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "7d";
 
 const cookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
   sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
   path: "/",
-  maxAge: 7 * 24 * 60 * 60 * 1000,
 };
 
 // Generate login token
 const generateToken = (userId, role) => {
-  return jwt.sign({ userId, role }, JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN || "7d",
+  const token = jwt.sign({ userId, role }, JWT_SECRET, {
+    expiresIn: JWT_EXPIRES_IN,
   });
+  const claims = jwt.decode(token);
+
+  if (
+    !claims ||
+    typeof claims === "string" ||
+    typeof claims.exp !== "number"
+  ) {
+    throw new Error("Generated authentication token has no expiration.");
+  }
+
+  return {
+    token,
+    maxAge: Math.max(0, claims.exp * 1000 - Date.now()),
+  };
+};
+
+const setAuthCookie = (res, token, maxAge) => {
+  res.cookie("token", token, { ...cookieOptions, maxAge });
 };
 
 // REGISTER
@@ -57,9 +75,8 @@ export const register = async (req, res) => {
       passwordHash,
     });
 
-    const token = generateToken(user.id, user.role);
-
-    res.cookie("token", token, cookieOptions);
+    const { token, maxAge } = generateToken(user.id, user.role);
+    setAuthCookie(res, token, maxAge);
 
     return res.status(201).json({
       message: "Registration successful.",
@@ -115,9 +132,8 @@ export const login = async (req, res) => {
       });
     }
 
-    const token = generateToken(user.id, user.role);
-
-    res.cookie("token", token, cookieOptions);
+    const { token, maxAge } = generateToken(user.id, user.role);
+    setAuthCookie(res, token, maxAge);
 
     return res.status(200).json({
       message: "Login successful.",
@@ -139,12 +155,7 @@ export const login = async (req, res) => {
 
 // LOGOUT
 export const logout = (req, res) => {
-  res.clearCookie("token", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-    path: "/",
-  });
+  res.clearCookie("token", cookieOptions);
 
   return res.status(200).json({
     message: "Logged out successfully.",
