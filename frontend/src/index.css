@@ -1,10 +1,17 @@
 :root {
-  --page-background: #ece5dd;
-  --surface: #fffdfa;
-  --accent: #26d367;
-  --accent-strong: #128c7f;
-  --brand: #128c7f;
-  --text: #293b38;
+  --page-background: #eee8df;
+  --surface: #fbf9f5;
+  --surface-muted: #e4ddd3;
+  --border: #c4bcb0;
+  --brand: #2c365a;
+  --brand-hover: #202945;
+  --accent: #6f7d9f;
+  --accent-strong: #202945;
+  --accent-bg: #e4ddd3;
+  --accent-border: #c4bcb0;
+  --text: #33394a;
+  --text-muted: #737477;
+  --shadow-card: 0 8px 24px rgba(44, 54, 90, 0.055);
   font-family:
     Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--text);
@@ -59,18 +66,19 @@ h6 {
 }
 
 h1 {
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
-  letter-spacing: -0.035em;
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  letter-spacing: -0.025em;
 }
 
 h2 {
-  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  letter-spacing: -0.015em;
 }
 
 h3 {
   font-size: 1rem;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 p {
@@ -93,7 +101,7 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(37, 99, 235, 0.3);
+  outline: 3px solid rgba(44, 54, 90, 0.28);
   outline-offset: 2px;
 }
 

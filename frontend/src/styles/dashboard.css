@@ -1788,29 +1788,538 @@ img {
 
 @media (max-width: 768px) {
   .profile-edit-form .profile-photo-section {
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 18px;
   }
 
   .profile-edit-form .profile-photo-section .profile-identity {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
     align-items: center;
-    justify-items: unset;
-    gap: 12px;
-    width: auto;
-    text-align: left;
+    gap: 14px;
+    width: 100%;
+    text-align: center;
   }
 
   .profile-edit-form .profile-photo-section .profile-identity-info {
-    align-items: flex-start;
-    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
     min-width: 0;
   }
 
   .profile-edit-form .profile-photo-control {
-    width: auto;
+    width: 100%;
     flex-basis: auto;
+  }
+}
+
+/* Shared Maintena design system */
+.dashboard-layout {
+  background: var(--page-background);
+  color: var(--text);
+}
+
+.sidebar {
+  background: var(--brand);
+  box-shadow: 4px 0 20px rgba(44, 54, 90, 0.08);
+}
+
+.sidebar-logo {
+  margin-bottom: 30px;
+  color: #fff;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.sidebar-user {
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+}
+
+.user-avatar {
+  flex: 0 0 42px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.nav-link {
+  padding: 11px 13px;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+  transition: background-color 0.18s ease, color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.nav-link:hover {
+  transform: translateX(2px);
+}
+
+.dashboard-main {
+  background: var(--page-background);
+}
+
+.dashboard-header {
+  position: relative;
+  padding: 19px clamp(20px, 3vw, 36px);
+  background: var(--surface);
+  border-bottom: 1px solid rgba(196, 188, 176, 0.62);
+}
+
+.dashboard-header h3 {
+  margin-bottom: 3px;
+  color: var(--brand);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+.dashboard-header p {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.dashboard-content {
+  padding: clamp(20px, 3vw, 36px);
+  background: var(--page-background);
+}
+
+.overview-heading,
+.page-heading {
+  margin-bottom: 26px;
+}
+
+.overview-heading h1,
+.page-heading h1 {
+  margin: 0 0 6px;
+  color: var(--brand);
+  font-size: clamp(1.5rem, 2vw, 1.85rem);
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+
+.overview-heading p,
+.page-heading p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 16px;
+}
+
+.stat-card,
+.report-card,
+.admin-report-card,
+.notification-card,
+.details-card,
+.profile-card,
+.report-form,
+.empty-state,
+.empty-users,
+.user-count,
+.users-table-container {
+  border: 1px solid rgba(196, 188, 176, 0.72);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-card {
+  padding: 20px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(44, 54, 90, 0.09);
+}
+
+.stat-card h3 {
+  margin-bottom: 10px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  font-weight: 550;
+}
+
+.stat-card p,
+.stat-card strong {
+  margin: 0;
+  color: var(--brand);
+  font-size: clamp(1.65rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.primary-button,
+.report-form button,
+.confirmation-actions button,
+.admin-action-buttons button,
+.mark-read-button,
+.user-action-button,
+.logout-button {
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  transition: background-color 0.18s ease, color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.primary-button,
+.report-form button,
+.mark-read-button,
+.approve-button {
+  background: var(--brand);
+  color: #fff;
+}
+
+.primary-button:hover,
+.report-form button:hover:not(:disabled),
+.mark-read-button:hover,
+.approve-button:hover:not(:disabled) {
+  background: var(--brand-hover);
+  box-shadow: 0 4px 12px rgba(44, 54, 90, 0.18);
+  transform: translateY(-1px);
+}
+
+.report-card,
+.admin-report-card {
+  padding: 21px;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(44, 54, 90, 0.045);
+}
+
+.report-card h3,
+.admin-report-top h3,
+.notification-content h3 {
+  color: var(--brand);
+  font-size: 1.02rem;
+  font-weight: 650;
+}
+
+.report-card p,
+.admin-report-top p,
+.notification-content p,
+.details-card > p {
+  color: var(--text);
+}
+
+.report-card small,
+.notification-content small {
+  color: var(--text-muted);
+}
+
+.report-meta a,
+.dashboard-content a:not(.primary-button):not(.profile-link) {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.report-meta a:hover,
+.dashboard-content a:not(.primary-button):not(.profile-link):hover {
+  color: var(--brand-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.status-badge,
+.priority-badge,
+.user-status {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.status-badge.pending,
+.status-badge.assigned,
+.status-badge.approved,
+.status-badge.in_progress,
+.priority-badge {
+  background: var(--surface-muted);
+  color: var(--brand);
+}
+
+.status-badge.resolved,
+.status-badge.closed,
+.user-status.active {
+  background: #e5eee7;
+  color: #315947;
+}
+
+.status-badge.rejected,
+.user-status.inactive {
+  background: #f2e7e4;
+  color: #814b46;
+}
+
+.status-badge.reopened {
+  background: #ece8df;
+  color: var(--brand);
+}
+
+.error-message {
+  border-radius: 9px;
+  background: #f2e7e4;
+  color: #814b46;
+}
+
+.success-message {
+  border-radius: 9px;
+  background: #e5eee7;
+  color: #315947;
+}
+
+.report-form,
+.details-card,
+.profile-card {
+  padding: clamp(18px, 3vw, 26px);
+}
+
+.report-form label,
+.profile-card .form-group label,
+.profile-photo-section label,
+.admin-review-actions label,
+.users-toolbar label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--brand);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.report-form input,
+.report-form textarea,
+.report-form select,
+.profile-card .form-group input,
+.report-filters select,
+.users-toolbar select,
+.users-table select,
+.admin-review-actions select {
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.report-form input:focus,
+.report-form textarea:focus,
+.report-form select:focus,
+.profile-card .form-group input:focus,
+.report-filters select:focus,
+.users-toolbar select:focus,
+.users-table select:focus,
+.admin-review-actions select:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(44, 54, 90, 0.12);
+}
+
+.notification-card {
+  padding: 19px;
+  box-shadow: 0 4px 16px rgba(44, 54, 90, 0.04);
+}
+
+.notification-card.unread {
+  border-left: 4px solid var(--brand);
+  background: #f5f2ec;
+}
+
+.notification-card.read {
+  opacity: 0.88;
+}
+
+.notification-badge {
+  background: #fff;
+  color: var(--brand);
+}
+
+.users-table-container {
+  overflow-x: auto;
+}
+
+.users-table th {
+  background: var(--surface-muted);
+  color: var(--brand);
+}
+
+.users-table th,
+.users-table td {
+  border-bottom-color: rgba(196, 188, 176, 0.55);
+}
+
+.users-table tbody tr:hover {
+  background: rgba(228, 221, 211, 0.3);
+}
+
+.users-table select {
+  min-width: 132px;
+}
+
+.user-count {
+  padding: 10px 14px;
+  color: var(--text-muted);
+  box-shadow: none;
+}
+
+.user-count strong {
+  color: var(--brand);
+}
+
+.user-action-button.activate {
+  background: #e5eee7;
+  color: #315947;
+}
+
+.user-action-button.deactivate,
+.reject-button {
+  background: #f2e7e4;
+  color: #814b46;
+}
+
+.logout-button {
+  width: 100%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.logout-button:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.logout-modal {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(28, 35, 57, 0.22);
+}
+
+.empty-state,
+.empty-users {
+  padding: clamp(28px, 5vw, 44px) 20px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.empty-state h3,
+.empty-users h3 {
+  margin-bottom: 8px;
+  color: var(--brand);
+}
+
+.section-heading {
+  margin: 30px 0 15px;
+}
+
+.section-heading h2 {
+  color: var(--brand);
+}
+
+.profile-photo-section {
+  border-color: rgba(196, 188, 176, 0.72);
+  border-radius: 12px;
+  background: #f4f0e9;
+}
+
+.mobile-menu-toggle {
+  border-color: var(--border);
+}
+
+.mobile-menu-toggle::before,
+.mobile-menu-toggle::after,
+.mobile-menu-icon {
+  background: var(--brand);
+}
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 18px 16px 24px;
+  }
+
+  .sidebar {
+    background: var(--brand);
+  }
+
+  .overview-heading,
+  .page-heading {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .overview-heading h1,
+  .page-heading h1 {
+    font-size: 1.45rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .report-card,
+  .admin-report-card,
+  .notification-card {
+    padding: 16px;
+  }
+
+  .profile-edit-form .profile-photo-section .profile-identity {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .profile-edit-form .profile-photo-section .profile-identity-info {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .primary-button,
+  .report-form button,
+  .confirmation-actions button,
+  .admin-action-buttons button,
+  .mark-read-button,
+  .user-action-button {
+    padding: 9px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

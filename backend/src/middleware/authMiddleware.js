@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { db } from "../prisma/db.ts";
+import { databaseFingerprint, db } from "../prisma/db.ts";
 
 // Check authentication
 export const protect = async (req, res, next) => {
@@ -17,6 +17,11 @@ export const protect = async (req, res, next) => {
     const user = await db.orm.public.User.where({ id: decoded.userId }).first();
 
     if (!user) {
+      console.warn(
+        "Authenticated user was not found in the configured database.",
+        { databaseFingerprint },
+      );
+
       return res.status(401).json({
         message: "User account not found.",
       });
