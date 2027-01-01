@@ -7,9 +7,10 @@ export const getAllReports = async () => {
 };
 
 // Approve or reject a report
-export const reviewReport = async (id, status) => {
+export const reviewReport = async (id, status, priority) => {
   const response = await api.patch(`/reports/${id}/review`, {
     status,
+    ...(priority ? { priority } : {}),
   });
   return response.data;
 };
